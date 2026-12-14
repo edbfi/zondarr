@@ -20,12 +20,7 @@ export const PASSWORD_MAX_LENGTH = 128;
 
 export type UsernameError = "empty" | "too-long" | "control";
 export type PasswordError =
-	| "too-short"
-	| "too-long"
-	| "pattern"
-	| "app-name"
-	| "username"
-	| "common";
+	"too-short" | "too-long" | "pattern" | "app-name" | "username" | "common";
 
 /** Unicode code points, which is what the length limits count. */
 const codePoints = (text: string) => [...text].length;
