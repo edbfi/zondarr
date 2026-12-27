@@ -636,7 +636,7 @@ Setup facts for this stack:
 | `bun run --bun smoke` | Playwright e2e: the browser smoke test, the language tests, the key tests and the setup tests, with a key and a temporary database it generates, never a developer's `.env` or exported key; it starts the built server, so `build` comes first, and Chromium comes from `bunx --bun playwright install chromium` |
 | `bun run --bun lint` | `biome ci`, read-only; `biome.json` lists the file extensions Biome checks |
 | `bun run --bun db:generate` | Drizzle Kit generates a migration into `drizzle/` from the schema, then Biome formats it; review it before committing |
-| `prek run --all-files --hook-stage manual` | everything CI's `checks` job runs |
+| `prek run --all-files --hook-stage manual` | the prek checks CI runs before the build and smoke tests |
 
 ## Project structure
 
@@ -767,7 +767,7 @@ export const GET: RequestHandler = () => healthResponse();
     until the page has script, keeping its box, so Tab never reaches it without JavaScript and it
     appears in the same place once a held-back script hydrates the page. None logs a console error.
     The smoke test runs in English, Playwright's default.
-- prek runs the unit tests (`tests` hook); CI's `smoke` job builds with no key and runs `smoke`.
+- prek runs the unit tests (`tests` hook). CI builds with no key and runs `smoke`.
 
 ## CI and repo tooling
 
@@ -775,9 +775,10 @@ zondarr is a Bun web repo with edbfi-ci's Bun web templates:
 - `.pre-commit-config.yaml`: Biome, `biome-migrate`, `check-peers`, the `tests` hook, plus a
   `check` hook (`bun run --bun check`), keeping the vendored-skill exclusions and the `docs-set`
   hook.
-- `.github/workflows/ci.yml`: `checks` (prek), `smoke` (Chromium install, build, smoke) and `audit`
-  (outside PRs); `checks` and `smoke` sit behind `ci-ok`, every job that installs runs with failing
-  `node`, `npm` and `npx` on `PATH`, and the weekly run is `2 4 * * 0`.
+- In `.github/workflows/ci.yml`, the required `ci-ok` job installs Python 3.15 with uv before
+  prek. It shares one Bun install across prek, Chromium setup, build and smoke, with failing
+  `node`, `npm` and `npx` on `PATH`. The separate `audit` job runs only outside PRs. The weekly
+  run is `2 4 * * 0`.
 - `.github/dependabot.yml` covers `github-actions`, `pre-commit` and `bun`, and
   `.github/workflows/biome-migrate.yml` applies Biome migrations and formatter output to
   Dependabot's Biome PRs.
