@@ -39,7 +39,7 @@ bun run --bun preview
 The console prints a setup token. Open <http://localhost:3000/setup>, enter the token, and choose the owner's username and password.
 
 > [!WARNING]
-> The key is in `.env`. Keep a copy somewhere else, apart from the database. Secrets that Zondarr stores can't be read without it. Never replace it to get past an error.
+> Your master key is in `.env`. Keep a copy somewhere else, apart from the database. Secrets that Zondarr stores can't be read without it. Never replace it to get past an error.
 
 ## Configuration
 

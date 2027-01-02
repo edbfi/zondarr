@@ -34,6 +34,8 @@ Pass the browser's `Host` header on to Zondarr. In nginx, use `proxy_set_header 
 
 If you see "Access denied" when you submit a form, `ORIGIN` doesn't match the address in the browser exactly, or it isn't set and the proxy changes the `Host` header.
 
+Once you open Zondarr over HTTPS, your browser insists on HTTPS for that hostname for a year, for other apps on it too.
+
 ## Server
 
 Change these only if the defaults don't suit you:
@@ -60,6 +62,6 @@ Use `/healthz/live` for a container's health check, so a database fault doesn't 
 
 ## Logs
 
-Read the logs from standard output, one JSON entry per line. Set `ZONDARR_LOG_DEBUG=true` for more detail.
+Read the logs from standard output, one JSON entry per line.
 
 Passwords, tokens and keys are removed from log entries. Until you create the owner account, setup tokens are printed beside them in plain text, so keep the output private: whoever reads a valid token can claim Zondarr.

@@ -84,7 +84,7 @@ What exists:
 - **Surface briefs:** ten proposed briefs in `.impeccable/surfaces/`, one per route: the first-run claim, five admin and four invitee.
 - **Demo data:** [tests/fixtures/demo-fixtures.json](tests/fixtures/demo-fixtures.json) is fictional. It and the names in the briefs are the canonical demo content.
 - **Identity asset:** `static/zondarr-logo.svg`, used in the README and as the favicon.
-- **Licence:** see [README](README.md#license) for the grant and scope.
+- **Licence:** AGPL-3.0-or-later; see [LICENSE](LICENSE).
 
 What does not exist, and must not be fabricated:
 
