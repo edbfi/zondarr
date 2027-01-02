@@ -108,8 +108,8 @@ switch something off. The owner row is the exception to random ids: its fixed id
 one row, and it never appears in an address. Settings are keyed by name and keep only an update
 time, since a key's first write says nothing a later one doesn't.
 
-**Backups:** a tested restore procedure stays open in D16; [setup.md](setup.md#database) says how to
-copy the database folder meanwhile.
+**Backups:** [setup.md](setup.md#database) says how to back up and restore the database folder; what is
+still untested is in D16.
 
 ## Logging
 

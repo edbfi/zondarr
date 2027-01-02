@@ -37,7 +37,7 @@ Pass the browser's `Host` header on to Zondarr. In nginx, use `proxy_set_header 
 If you see "Access denied" when you submit a form, `ORIGIN` doesn't match the address in the browser exactly, or it isn't set and the proxy changes the `Host` header.
 
 > [!WARNING]
-> Once someone opens Zondarr over HTTPS, their browser uses only HTTPS for that host name, on every port, for a year. Give Zondarr its own host name if other apps there use plain HTTP.
+> Once someone opens Zondarr over HTTPS, their browser uses only HTTPS for that host name, on every port, for a year. Before you turn on HTTPS, give Zondarr its own host name if other apps there use plain HTTP.
 
 ## Server
 
