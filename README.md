@@ -53,4 +53,4 @@ The console prints a setup token. Open <http://localhost:3000/setup>, enter the 
 
 ## License
 
-[AGPL-3.0-or-later](LICENSE). Third-party components keep their own licenses and notices.
+[AGPL-3.0-or-later](LICENSE). Third-party components keep their own licenses and notices, and earlier license grants still apply.
