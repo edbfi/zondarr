@@ -20,9 +20,11 @@ If you changed the key by mistake, set the old one back. If you must change it, 
 
 ## Database
 
-Keep the database folder on a persistent volume. The database is `data/zondarr.db` in the working directory, unless `ZONDARR_DATABASE_PATH` names another file.
+Give the database a folder of its own, on a persistent volume. The database is `data/zondarr.db` in the working directory, unless `ZONDARR_DATABASE_PATH` names another file.
 
-To back up, stop Zondarr and copy the whole folder. The `.db` file alone can miss recent changes. Keep a copy of the master key too, but not in the same place. You need both to restore.
+To back up, stop Zondarr and copy the whole folder. The `.db` file alone is not a backup: some or all of the data, even the owner account, can be in the files beside it. Keep a copy of the master key too, but not in the same place.
+
+To restore, stop Zondarr, replace the whole folder with the copy, and use the same master key. After a bad upgrade, also go back to the version the backup was made with.
 
 ## Reverse proxy
 
@@ -34,7 +36,8 @@ Pass the browser's `Host` header on to Zondarr. In nginx, use `proxy_set_header 
 
 If you see "Access denied" when you submit a form, `ORIGIN` doesn't match the address in the browser exactly, or it isn't set and the proxy changes the `Host` header.
 
-Once you open Zondarr over HTTPS, your browser insists on HTTPS for that hostname for a year, for other apps on it too.
+> [!WARNING]
+> Once someone opens Zondarr over HTTPS, their browser uses only HTTPS for that host name, on every port, for a year. Give Zondarr its own host name if other apps there use plain HTTP.
 
 ## Server
 
