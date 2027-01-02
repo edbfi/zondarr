@@ -46,11 +46,11 @@ the variable and what is wrong, never echoing the value.
 
 **adapter-bun's own variables** (`SHUTDOWN_TIMEOUT`, `CONNECTION_IDLE_TIMEOUT`, `BODY_SIZE_LIMIT`)
 are read and checked by the adapter, with its own defaults and messages, which may echo a malformed
-value; the app adds no code for them, and the README lists them. The container's stop timeout must
-exceed `SHUTDOWN_TIMEOUT` plus the app's 5-second cleanup, so the image's Compose templates set
-`stop_grace_period` (Docker's default is 10 seconds). The adapter already exempts event streams from
-`CONNECTION_IDLE_TIMEOUT`, which `logs`' live stream needs. (zondarr: the app takes no uploads, so
-`BODY_SIZE_LIMIT` needs no change.)
+value; the app adds no code for them, and [setup.md](setup.md#server) lists them. The container's
+stop timeout must exceed `SHUTDOWN_TIMEOUT` plus the app's 5-second cleanup, so the image's Compose
+templates set `stop_grace_period` (Docker's default is 10 seconds). The adapter already exempts
+event streams from `CONNECTION_IDLE_TIMEOUT`, which `logs`' live stream needs. (zondarr: the app
+takes no uploads, so `BODY_SIZE_LIMIT` needs no change.)
 
 **`ORIGIN`** is optional and never required. It is plain `ORIGIN`, not an app-prefixed name: an app
 prefix would mean setting adapter-bun's `envPrefix`, which would then reject the master key's
@@ -108,8 +108,8 @@ switch something off. The owner row is the exception to random ids: its fixed id
 one row, and it never appears in an address. Settings are keyed by name and keep only an update
 time, since a key's first write says nothing a later one doesn't.
 
-**Backups:** a tested restore procedure stays open in D16; the README says how to copy the database
-folder meanwhile.
+**Backups:** a tested restore procedure stays open in D16; [setup.md](setup.md#database) says how to
+copy the database folder meanwhile.
 
 ## Logging
 
@@ -164,7 +164,7 @@ What later modules must keep:
 
 **When `ORIGIN` or a proxy fix is still needed:** behind a proxy that rewrites `Host`, over plain
 HTTP for every browser, and over HTTPS only for browsers without `Sec-Fetch-Site` (Safari before
-16.4, Firefox before 90, Chrome before 76). The README gives the fix.
+16.4, Firefox before 90, Chrome before 76). [setup.md](setup.md#reverse-proxy) gives the fix.
 
 **Accepted residual risks.** Over plain HTTP, the `Origin` and `Host` comparison can't tell `http`
 from `https`, which is harmless on a port that speaks only HTTP; over HTTPS it affects only

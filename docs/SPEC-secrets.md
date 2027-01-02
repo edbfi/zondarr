@@ -17,7 +17,8 @@ backup is unreadable without the master key (D20).
 ## The master key
 
 The key comes from `ZONDARR_SECRET_KEY` or from the file `ZONDARR_SECRET_KEY_FILE` names, and the
-README's "Master key" section tells users how to set it. Why the reading rules are as they are:
+README and [setup.md](setup.md#master-key) tell users how to set it. Why the reading rules are as
+they are:
 - Both set is an error, even when they hold the same key: precedence would hide a stale setting.
 - **Set means non-empty.** An empty variable counts as unset, because Compose writes `VAR=` for a
   `${VAR}` that isn't defined, and an empty string can never be a key or a path.
