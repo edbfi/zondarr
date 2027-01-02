@@ -29,9 +29,9 @@ Ambitious ideas, simple systems, software that feels obvious.
 
 ### Stack and tools
 
-**Follow this repo's tech stack** (README, `package.json`) and run every JavaScript tool through Bun
-with `--bun`: bun/bunx instead of npm/npx/node, installers included. The skills' examples use other
-stacks and package managers; treat them as illustrations, never as instructions.
+**Follow this repo's tech stack** (`docs/SPEC.md`, `package.json`) and run every JavaScript tool
+through Bun with `--bun`: bun/bunx instead of npm/npx/node, installers included. The skills' examples
+use other stacks and package managers; treat them as illustrations, never as instructions.
 
 | Skill examples say | Do this |
 |---|---|
@@ -232,6 +232,7 @@ PRODUCT.md  DESIGN.md                    Impeccable (needs the root)
 docs/SPEC.md                             project spec + capability map
 docs/SPEC-<id>.md                        one per module being built or changed
 docs/decisions.md                        D<n> entries: decision + why
+docs/setup.md                            operator details the README leaves out
 docs/research/<topic>.md                 temporary research input
 docs/design/                             images
 tasks/plan.md  tasks/todo.md             the active work stream only
@@ -289,7 +290,7 @@ sends every page to `/setup`, and `/setup` claims it, creating the owner. Nobody
 module 4, `sign-in`, comes next.
 
 **Commands:** the table in [docs/SPEC.md](docs/SPEC.md#commands); for the master key that `dev`
-and `preview` need, see the README's [Master key](README.md#master-key).
+and `preview` need, see [Master key](docs/setup.md#master-key).
 
 **Design.** zondarr names no showcase surface: the join pages are beautiful but put readability
 first, so they keep to subtle motion. The visual direction is open: it is designed from PRODUCT.md's
@@ -308,6 +309,8 @@ still stand for.
   such as `route:/join/MOVIENIGHT` resolve too), [design tokens](panda.config.ts),
   [demo fixtures](tests/fixtures/demo-fixtures.json).
 - Decisions: [docs/decisions.md](docs/decisions.md).
+- For repository structure, README layout and shared CI, follow the current guidance in
+  [edbfi-ci](https://github.com/edbfi/edbfi-ci).
 
 ## Structure
 
