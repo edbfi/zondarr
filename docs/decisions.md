@@ -464,9 +464,10 @@ Not yet validated for this stack: production containers, realistic load, and job
 restart. Hydration is validated: the e2e smoke test waits for the hydrated app in Chromium against
 the built server, with no console errors. So is browser interaction with a real component:
 `i18n.test.ts` presses the language switcher and follows the reload it causes.
-A crash test doesn't prove recovery from power loss or storage faults. The Turso backup and restore
-procedure is still to be defined and tested; the master key is restored with the database file
-(D25). Each closes with the work that first depends on it.
+A crash test doesn't prove recovery from power loss or storage faults. The backup and restore
+procedure is in [setup.md](setup.md#database), tested by hand on a small database; a restore after
+an upgrade is still to be tested. The master key is restored with the database file (D25). Each
+closes with the work that first depends on it.
 
 ### D17. One process
 
